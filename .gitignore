@@ -20,6 +20,9 @@
 # production
 /build
 
+# local-only archive for assets with incomplete reuse records
+/asset-review/
+
 # misc
 .DS_Store
 *.pem

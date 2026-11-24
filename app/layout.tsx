@@ -1,64 +1,63 @@
-import type { Metadata } from "next";
-import { Outfit, Spline_Sans_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { ThemeProvider } from "./Context/theme";
-import { PerformanceProvider } from "./Context/performance";
-import { ErrorBoundary } from "./Components/error-boundary";
-import { ConsentProvider } from "./Components/site/consent-gate";
-import CookieConsent from "./Components/site/cookie-consent";
-import CursorGlow from "./Components/cursor-glow";
+import { siteConfig } from "@/lib/site-config";
+import { resume } from "@/content/resume";
+import { personJsonLd } from "@/lib/seo";
 
-const outfit = Outfit({
-  variable: "--font-outfit",
-  subsets: ["latin"],
-  weight: ["400", "500", "700", "900"],
-});
+const baseUrl = siteConfig.url;
 
-const splineSansMono = Spline_Sans_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-});
-
-const baseUrl = "https://mfalme.runs-on.dev";
+const title = `${resume.identity.name} | ${resume.identity.title}`;
+const description = resume.identity.intro;
 
 export const metadata: Metadata = {
   title: {
-    default: "Joseph Gitau Chege — Technology Engineer & Technical Leader",
-    template: "%s — Joseph Gitau Chege",
+    default: title,
+    template: "%s | Joseph Gitau Chege",
   },
-  description:
-    "Technology engineer and technical leader in Nairobi, Kenya — full-stack software engineering, cloud & infrastructure, Linux systems, networking, cybersecurity, AI & automation. Systems designed, deployed, operated and scaled end-to-end.",
+  description,
   keywords: [
-    "technology engineer", "technical leader", "software engineer",
-    "systems architect", "full-stack developer", "backend systems",
-    "cloud infrastructure", "Azure", "Docker", "Kubernetes",
-    "Linux systems administration", "DevOps", "SRE", "networking",
-    "cybersecurity", "distributed systems", "AI engineering", "automation",
-    "Nairobi", "Kenya", "portfolio", "Joseph Gitau Chege", "mfalme0",
+    "Joseph Gitau Chege",
+    "senior backend engineer Nairobi",
+    "systems engineer Kenya",
+    "C# developer",
+    "Java developer",
+    "Go developer",
+    "Rust developer",
+    "Node.js developer",
+    "distributed systems",
+    "cloud infrastructure",
+    "geospatial AI",
+    "satellite imagery",
+    "Azure",
+    "Kubernetes",
+    "Docker",
+    "CI/CD",
+    "portfolio",
   ],
-  authors: [{ name: "Joseph Gitau", url: "https://github.com/mfalme0" }],
-  creator: "Joseph Gitau",
-  publisher: "Joseph Gitau",
+  authors: [{ name: "Joseph Gitau Chege", url: siteConfig.socials.github }],
+  creator: "Joseph Gitau Chege",
+  publisher: "Joseph Gitau Chege",
   metadataBase: new URL(baseUrl),
   openGraph: {
     type: "website",
     locale: "en_US",
     siteName: "Joseph Gitau Chege",
-    title: "Joseph Gitau Chege — Technology Engineer & Technical Leader",
-    description:
-      "Technology engineer and technical leader in Nairobi, Kenya — full-stack software, cloud & infrastructure, Linux, networking, cybersecurity and AI. Systems designed, deployed, operated and scaled end-to-end.",
+    title,
+    description,
     url: baseUrl,
-    // Next 16 serves app/opengraph-image.tsx extensionless. The previous
-    // "/opengraph-image.png" 404'd, so every social preview of the site
-    // rendered with no image at all.
-    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Joseph Gitau Chege — Technology Engineer & Technical Leader" }],
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Joseph Gitau Chege — Senior Backend Engineer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Joseph Gitau Chege — Technology Engineer & Technical Leader",
-    description:
-      "Technology engineer and technical leader in Nairobi, Kenya — full-stack software, cloud & infrastructure, Linux, networking, cybersecurity and AI. Systems designed, deployed, operated and scaled end-to-end.",
+    title,
+    description,
     images: ["/opengraph-image"],
   },
   robots: {
@@ -79,59 +78,62 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#0A0B0A",
+  colorScheme: "dark",
+  width: "device-width",
+  initialScale: 1,
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" data-mode="dark" suppressHydrationWarning>
       <head>
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Person",
-            name: "Joseph Gitau Chege",
-            url: "https://mfalme.runs-on.dev",
-            jobTitle: "Technology Engineer & Technical Leader",
-            knowsAbout: [
-              "Software Engineering", "Full-Stack Development",
-              "Backend Systems", "Systems Architecture", "Distributed Systems",
-              "Cloud Infrastructure", "Azure", "Kubernetes", "Docker",
-              "Linux Systems Administration", "Networking", "Cybersecurity",
-              "CI/CD & Automation", "AI Engineering", "Technical Leadership",
-            ],
-            sameAs: [
-              "https://github.com/mfalme0",
-              "https://linkedin.com/in/joseph-g-471678208/",
-            ],
-          }),
-        }}
+            __html: JSON.stringify(personJsonLd()),
+          }}
         />
+        {/* Theme toggle script: applies saved theme / OS preference before paint */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                if (typeof window === 'undefined') return;
+                var stored = localStorage && localStorage.getItem('data-theme');
+                var preferred = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                var theme = stored || preferred;
+                document.documentElement.setAttribute('data-theme', theme);
+              })();
+            `,
+          }}
+        />
+        <noscript>
+          <style
+            dangerouslySetInnerHTML={{
+              __html:
+                "[data-reveal]{opacity:1 !important;transform:none !important;}",
+            }}
+          />
+        </noscript>
       </head>
-      <body
-        className={`${outfit.variable} ${splineSansMono.variable} antialiased`}
-      >
-        <div className="grain-overlay" aria-hidden="true" />
+      <body className="antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-full focus:text-sm focus:font-semibold focus:bg-(--color-background) focus:text-(--color-foreground) focus:border focus:border-(--color-border)"
+          className="skip-link skip-link-focus"
         >
           Skip to main content
         </a>
-        <ErrorBoundary>
-          <ThemeProvider>
-            <PerformanceProvider>
-              <ConsentProvider>
-                <CursorGlow size={350} />
-                {children}
-                <CookieConsent />
-              </ConsentProvider>
-            </PerformanceProvider>
-          </ThemeProvider>
-        </ErrorBoundary>
+        {children}
       </body>
     </html>
   );

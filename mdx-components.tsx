@@ -7,7 +7,7 @@ import React from "react";
  * Global MDX component map.
  *
  * `@next/mdx` requires this file at the project root for the App Router. Every
- * element produced from markdown is styled here against the Bauhaus tokens so
+ * element produced from markdown is styled here against the MFALME·0 tokens so
  * that posts read identically to the block-rendered guides in
  * `app/Components/site/guide-article.tsx`.
  *
@@ -17,14 +17,19 @@ import React from "react";
  */
 const components: MDXComponents = {
   h1: ({ children }) => (
-    <h1 className="apple-heading mt-8 mb-4">{children}</h1>
+    <h1
+      className="font-display text-2xl font-semibold tracking-tight mt-10 mb-4"
+      style={{ color: "var(--text-primary)" }}
+    >
+      {children}
+    </h1>
   ),
 
   h2: ({ children, id }) => (
     <h2
       id={id}
-      className="text-2xl font-semibold tracking-tight mt-10 mb-3 scroll-mt-28"
-      style={{ color: "var(--fg)" }}
+      className="font-display text-xl md:text-2xl font-semibold tracking-tight mt-10 mb-3 scroll-mt-28"
+      style={{ color: "var(--text-primary)" }}
     >
       {children}
     </h2>
@@ -33,8 +38,8 @@ const components: MDXComponents = {
   h3: ({ children, id }) => (
     <h3
       id={id}
-      className="text-lg font-semibold tracking-tight mt-7 mb-2 scroll-mt-28"
-      style={{ color: "var(--fg)" }}
+      className="font-display text-lg font-semibold tracking-tight mt-7 mb-2 scroll-mt-28"
+      style={{ color: "var(--text-primary)" }}
     >
       {children}
     </h3>
@@ -43,15 +48,15 @@ const components: MDXComponents = {
   h4: ({ children, id }) => (
     <h4
       id={id}
-      className="text-base font-bold tracking-tight mt-6 mb-2 scroll-mt-28"
-      style={{ color: "var(--fg)" }}
+      className="font-display text-base font-semibold tracking-tight mt-6 mb-2 scroll-mt-28"
+      style={{ color: "var(--text-primary)" }}
     >
       {children}
     </h4>
   ),
 
   p: ({ children }) => (
-    <p className="text-[15px] leading-[1.8]" style={{ color: "var(--fg)" }}>
+    <p className="text-[15px] leading-[1.8]" style={{ color: "var(--text-primary)" }}>
       {children}
     </p>
   ),
@@ -64,8 +69,8 @@ const components: MDXComponents = {
       return (
         <Link
           href={target}
-          className="font-semibold underline"
-          style={{ color: "var(--flag)", textUnderlineOffset: "3px" }}
+          className="font-medium underline underline-offset-[3px] decoration-(--color-accent)/50 transition-colors hover:decoration-(--color-accent)"
+          style={{ color: "var(--accent)" }}
         >
           {children}
         </Link>
@@ -76,8 +81,8 @@ const components: MDXComponents = {
       <a
         href={target}
         {...props}
-        className="font-semibold underline"
-        style={{ color: "var(--flag)", textUnderlineOffset: "3px" }}
+        className="font-medium underline underline-offset-[3px] decoration-(--color-accent)/50 transition-colors hover:decoration-(--color-accent)"
+        style={{ color: "var(--accent)" }}
       >
         {children}
       </a>
@@ -88,62 +93,57 @@ const components: MDXComponents = {
   // a `value` prop on <li>, so ordered and unordered items cannot be told apart
   // inside a shared `li` override. The marker colour is applied via ::marker.
   ul: ({ children }) => (
-    <ul
-      className="space-y-2.5 list-disc pl-5 marker:text-(--flag)"
-      style={{ color: "var(--fg)" }}
-    >
+    <ul className="space-y-2.5 list-disc pl-5 marker:text-(--color-accent)" style={{ color: "var(--text-primary)" }}>
       {children}
     </ul>
   ),
 
   ol: ({ children }) => (
     <ol
-      className="space-y-2.5 list-decimal pl-5 marker:text-(--flag) marker:font-mono marker:text-xs"
-      style={{ color: "var(--fg)" }}
+      className="space-y-2.5 list-decimal pl-5 marker:font-mono marker:text-xs marker:text-(--color-accent)"
+      style={{ color: "var(--text-primary)" }}
     >
       {children}
     </ol>
   ),
 
   li: ({ children }) => (
-    <li className="text-[15px] leading-[1.75] pl-1" style={{ color: "var(--fg)" }}>
+    <li className="text-[15px] leading-[1.75] pl-1" style={{ color: "var(--text-primary)" }}>
       {children}
     </li>
   ),
 
   blockquote: ({ children }) => (
     <aside
-      className="border-l-[3px] p-5"
+      className="rounded-[var(--radius-sm)] p-5"
       style={{
-        borderLeftColor: "var(--flag)",
-        border: "1px solid var(--rule)",
-        borderLeftWidth: 3,
-        background: "color-mix(in srgb, var(--flag) 4%, var(--sheet))",
+        borderLeft: "3px solid var(--accent)",
+        backgroundColor: "var(--surface-elevated)",
       }}
     >
       {children}
     </aside>
   ),
 
-  hr: () => <hr style={{ borderColor: "var(--rule)" }} />,
+  hr: () => <hr className="hairline my-8" />,
 
   table: ({ children }) => (
     <div
-      className="overflow-x-auto border"
-      style={{ borderColor: "var(--rule)", borderWidth: 2, borderStyle: "solid" }}
+      className="overflow-x-auto rounded-[var(--radius-sm)] border"
+      style={{ borderColor: "var(--border)" }}
     >
-      <table className="w-full text-sm">{children}</table>
+      <table className="spec-table">{children}</table>
     </div>
   ),
 
   thead: ({ children }) => (
-    <thead style={{ backgroundColor: "var(--sheet-2)" }}>{children}</thead>
+    <thead style={{ backgroundColor: "var(--surface-elevated)" }}>{children}</thead>
   ),
 
   th: ({ children }) => (
     <th
-      className="px-4 py-3 text-left text-[10px] font-bold uppercase tracking-[0.12em]"
-      style={{ color: "var(--ink)" }}
+      className="px-4 py-3 text-left font-mono text-[10px] font-semibold uppercase tracking-[0.12em]"
+      style={{ color: "var(--text-muted)" }}
     >
       {children}
     </th>
@@ -152,7 +152,7 @@ const components: MDXComponents = {
   td: ({ children }) => (
     <td
       className="px-4 py-3 text-[13px] leading-relaxed"
-      style={{ color: "var(--gravel)", borderTop: "1px solid var(--rule)" }}
+      style={{ color: "var(--text-secondary)", borderTop: "1px solid var(--border)" }}
     >
       {children}
     </td>
@@ -160,12 +160,12 @@ const components: MDXComponents = {
 
   pre: ({ children }) => (
     <pre
-      className="overflow-x-auto p-4 text-[13px] leading-relaxed"
+      className="overflow-x-auto rounded-[var(--radius-sm)] border p-4 text-[13px] leading-relaxed"
       style={{
-        background: "var(--ink)",
-        color: "var(--paper)",
-        border: "3px solid var(--ink)",
-        fontFamily: "var(--font-mono, 'Courier New', monospace)",
+        backgroundColor: "var(--surface-elevated)",
+        borderColor: "var(--border)",
+        color: "var(--text-primary)",
+        fontFamily: "var(--font-mono)",
       }}
     >
       {children}
@@ -179,11 +179,11 @@ const components: MDXComponents = {
     }
     return (
       <code
-        className="px-1.5 py-0.5 text-[0.9em]"
+        className="rounded-[3px] px-1.5 py-0.5 text-[0.9em]"
         style={{
-          background: "var(--sheet-2)",
-          color: "var(--flag)",
-          fontFamily: "var(--font-mono, 'Courier New', monospace)",
+          backgroundColor: "var(--surface-elevated)",
+          color: "var(--accent)",
+          fontFamily: "var(--font-mono)",
         }}
       >
         {children}
@@ -192,7 +192,7 @@ const components: MDXComponents = {
   },
 
   strong: ({ children }) => (
-    <strong className="font-bold" style={{ color: "var(--fg)" }}>
+    <strong className="font-semibold" style={{ color: "var(--text-primary)" }}>
       {children}
     </strong>
   ),
@@ -207,7 +207,8 @@ const components: MDXComponents = {
         width={1200}
         height={675}
         sizes="(min-width: 1024px) 720px, 100vw"
-        className="w-full h-auto"
+        className="w-full h-auto rounded-[var(--radius-sm)] border"
+        style={{ borderColor: "var(--border)" }}
       />
     );
   },

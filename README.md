@@ -62,33 +62,35 @@ Path alias is `@/*` → **repo root** (not `./src/*`). There is no `src/` direct
 ## 3. Commands
 
 ```bash
-npm run dev      # dev server on :3000
-npm run build    # production build (also runs typecheck)
-npm start        # serve the production build
-npm run lint     # eslint (bare, no path arg)
-
-npx tsc --noEmit # typecheck only (no dedicated script exists)
+npm run dev         # dev server on :3000
+npm run build       # production build (also runs typecheck)
+npm start           # serve the production build
+npm run lint        # eslint (bare, no path arg)
+npm run typecheck   # tsc --noEmit
+npm run test        # vitest (résumé data and components)
+npm run verify      # typecheck + lint + test + build
+npm run resume:pdf  # regenerate public/Joseph_Chege.pdf from content/resume.ts
 ```
 
-> There is **no `test` script and no typecheck script.** `npm run build` is the type gate because
-> Next runs TypeScript during the build.
+Résumé-derived copy lives in `content/resume.ts`. The `/resume` page and the downloadable PDF
+are generated from that file, so update it there rather than editing either output by hand.
 
 ---
 
 ## 4. Definition of done
 
-Every change must pass all three, in this order:
+Every change must pass, in this order:
 
 ```bash
-npx tsc --noEmit   # 0 errors
-npm run lint       # 0 errors (3 pre-existing warnings are tolerated — see below)
-npm run build      # must succeed
+npm run typecheck   # 0 errors
+npm run lint        # 0 errors (pre-existing warnings are tolerated — see below)
+npm run test        # all tests pass
+npm run build       # must succeed
 ```
 
-The three tolerated warnings are pre-existing and unrelated to new work:
-
-- `app/Components/page-loader.tsx` — `glitchTriggeredRef`, `sensors` unused
-- `app/homelab/[slug]/client.tsx` — loop variable `i` unused
+Lint currently reports pre-existing warnings in legacy pages and unused home components. They are
+not errors, but don't add new ones. The largest clusters are unused imports in `app/blog`,
+`app/case-studies`, `app/guides`, `app/homelab` and `app/setup` detail pages.
 
 ESLint config deliberately relaxes `react-hooks/set-state-in-effect` and `react-hooks/purity` to
 `off`, and `no-explicit-any` to `warn`. Don't "fix" these — you'll fight the existing codebase.

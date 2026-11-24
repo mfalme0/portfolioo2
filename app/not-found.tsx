@@ -1,103 +1,153 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import Link from "next/link";
+import { useEffect, useState } from "react";
 
-const routes = [
-  { label: 'Home', href: '/' },
-  { label: 'Homelab', href: '/homelab' },
-  { label: 'LAN', href: '/LAN' },
+const lines = [
+  { quote: "That's rough, buddy.", show: "Avatar: The Last Airbender" },
+  { quote: "Wubba Lubba Dub-Dub!", show: "Rick and Morty" },
+  { quote: "I am a leaf on the wind. Watch how I soar.", show: "Serenity" },
+];
+
+const destinations: Array<[string, string]> = [
+  ["Work", "/work"],
+  ["Homelab", "/notes"],
+  ["Play", "/notes"],
+  ["Blog", "/notes"],
 ];
 
 export default function NotFound() {
-  const pathname = usePathname();
+  const [lineIndex, setLineIndex] = useState(0);
+
+  useEffect(() => {
+    setLineIndex(Math.floor(Math.random() * lines.length));
+  }, []);
 
   return (
-    <div className="section-grid vintage-frame relative min-h-screen w-full overflow-hidden bg-background flex items-center justify-center px-6">
-      <div className="rog-hex-grid" />
-      <div className="rog-scanline" />
-
-      {/* Ambient glow */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div
-          className="absolute top-[-15%] right-[-10%] h-[600px] w-[600px] rounded-full blur-[260px]"
-          style={{ background: 'var(--color-accent)', opacity: 0.06 }}
-        />
-        <div
-          className="absolute bottom-[-15%] left-[-10%] h-[500px] w-[500px] rounded-full blur-[240px]"
-          style={{ background: 'var(--color-accent)', opacity: 0.04 }}
-        />
-      </div>
-
-      <div className="rog-reveal relative z-10 w-full max-w-xl text-center">
-        <div className="inline-flex items-center gap-2 mb-6">
-          <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ backgroundColor: 'var(--color-accent)' }} />
-          <span className="apple-eyebrow-accent">System // Route Resolution</span>
-        </div>
-
-        <div className="relative">
-          <span
-            className="block font-black leading-[0.85] tracking-[-0.05em] text-[clamp(6rem,22vw,11rem)]"
-            style={{ color: 'var(--color-accent)', textShadow: '0 0 80px rgb(var(--accent-rgb) / 0.25)' }}
-          >
-            404
-          </span>
-        </div>
-
-        <h1 className="apple-heading-compact mt-2 mb-6">
-          Route{' '}
-          <span className="font-bold" style={{ color: 'var(--color-accent)' }}>
-            Not Found.
-          </span>
-        </h1>
-
-        <div className="apple-card-flat mx-auto mb-10 max-w-md overflow-hidden text-left">
-          <div
-            className="px-4 py-2 flex items-center justify-between"
-            style={{ borderBottom: '1px solid var(--color-border)', background: 'rgb(var(--accent-rgb) / 0.04)' }}
-          >
-            <span className="text-[9px] font-bold tracking-[0.2em] uppercase" style={{ color: 'var(--color-muted)' }}>
-              resolver.log
-            </span>
-            <span className="text-[9px] font-bold tracking-[0.2em] uppercase" style={{ color: 'rgb(var(--accent-rgb) / 0.8)' }}>
-              exit 404
-            </span>
-          </div>
-          <div className="px-4 py-4 font-mono text-[11px] leading-relaxed">
-            <p style={{ color: 'var(--color-muted)' }}>
-              <span className="opacity-50">$</span> resolve{' '}
-              <span style={{ color: 'var(--color-foreground)' }}>{pathname || '/unknown'}</span>
-            </p>
-            <p style={{ color: 'var(--color-accent)' }}>
-              <span className="opacity-60">›</span> no matching route in table
-              <span className="ml-0.5 inline-block w-[6px] h-[12px] align-middle" style={{ backgroundColor: 'var(--color-accent)' }} />
-            </p>
-          </div>
-        </div>
-
-        <div className="flex flex-wrap items-center justify-center gap-2.5 mb-10">
+    <main
+      className="relative min-h-[calc(100svh_-_var(--nav-height))] overflow-hidden"
+      style={{ background: "var(--bg)", borderColor: "var(--ink)" }}
+    >
+      <div className="container-acid flex min-h-[calc(100svh_-_var(--nav-height))] flex-col justify-between py-10 lg:py-14">
+        <div className="flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="rog-btn-primary group relative overflow-hidden rounded-xl px-5 py-2.5 text-sm font-bold uppercase tracking-wider transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
+            className="text-logo-acid text-color-ink uppercase tracking-[0.16em]"
           >
-            <span className="relative flex items-center gap-2">
-              Return to Base
-              <svg className="w-4 h-4 transition-transform duration-300 group-hover:-translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2.5"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
-            </span>
+            JG/ <span style={{ color: "var(--ink)" }}>HOME</span>
           </Link>
-          {routes.slice(1).map((r) => (
-            <Link
-              key={r.href}
-              href={r.href}
-              className="rog-btn-secondary rounded-xl border border-(--color-border) px-5 py-2.5 text-sm font-bold uppercase tracking-wider transition-all duration-300 hover:scale-[1.02] active:scale-[0.98]"
-            >
-              {r.label}
-            </Link>
-          ))}
+          <span
+            className="text-ui-acid text-color-ink uppercase tracking-[0.16em]"
+            style={{ color: "var(--ink)" }}
+          >
+            Route not found
+          </span>
         </div>
 
-        <div className="divider-ornament">Nairobi, Kenya</div>
+        <section
+          className="grid items-center gap-10 py-12 lg:grid-cols-12 lg:gap-16"
+          aria-labelledby="not-found-heading"
+        >
+          <div className="lg:col-span-7">
+            <div className="flex items-center gap-3">
+              <span
+                className="h-2 w-2"
+                style={{ background: "var(--ink)" }}
+                aria-hidden="true"
+              />
+              <span className="text-ui-acid text-color-ink font-semibold uppercase tracking-[0.16em]">
+                404 / Lost in the index
+              </span>
+            </div>
+            <h1
+              id="not-found-heading"
+              className="mt-6 text-page-title text-color-ink leading-none"
+              style={{ color: "var(--ink)" }}
+            >
+              404<span style={{ color: "var(--mag)" }}>.</span>
+            </h1>
+            <p
+              className="mt-6 max-w-[42ch] text-body-acid text-color-ink leading-relaxed"
+            >
+              This page took a side quest and didn&apos;t leave a map.
+            </p>
+            <div className="mt-9 flex flex-wrap gap-3">
+              <Link
+                href="/"
+                className="btn-acid btn-fill-acid"
+              >
+                Back to the homepage <span aria-hidden="true">↗</span>
+              </Link>
+              <Link
+                href="/work"
+                className="btn-acid btn-outline-acid"
+              >
+                Browse the work
+              </Link>
+            </div>
+          </div>
+
+          <aside className="relative lg:col-span-5 lg:translate-y-8">
+            <div
+              className="absolute -left-4 -top-4 h-10 w-10 border-l-4 border-t-4"
+              style={{ borderColor: "var(--ink)" }}
+              aria-hidden="true"
+            />
+            <div
+              className="border-4 border-color-ink p-6 lg:p-8"
+              style={{ borderColor: "var(--ink)", background: "var(--panel)" }}
+            >
+              <p
+                className="text-ui-acid text-color-ink uppercase tracking-[0.16em]"
+                style={{ color: "var(--ink)" }}
+              >
+                A line from the watchlist
+              </p>
+              <blockquote
+                key={lineIndex}
+                className="mt-6 text-section-headline text-color-ink leading-none"
+                style={{ color: "var(--ink)" }}
+              >
+                &ldquo;{lines[lineIndex].quote}&rdquo;
+              </blockquote>
+              <p className="mt-4 text-ui-acid text-color-ink">
+                — {lines[lineIndex].show}
+              </p>
+              <button
+                type="button"
+                onClick={() => setLineIndex((current) => (current + 1) % lines.length)}
+                className="mt-8 w-full border-t-4 border-color-ink pt-4 text-left text-ui-acid text-color-ink uppercase tracking-[0.12em]"
+                style={{ borderColor: "var(--ink)", color: "var(--ink)" }}
+              >
+                Pick another line ↻
+              </button>
+            </div>
+          </aside>
+        </section>
+
+        <div
+          className="flex flex-col gap-3 border-t-4 border-color-ink pt-5 sm:flex-row sm:items-center sm:justify-between"
+          style={{ borderColor: "var(--ink)" }}
+        >
+          <span
+            className="text-ui-acid text-color-ink uppercase tracking-[0.14em]"
+            style={{ color: "var(--ink)" }}
+          >
+            Small fan quote excerpts · show titles belong to their owners
+          </span>
+          <nav aria-label="Popular destinations" className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+            {destinations.map(([label, href]) => (
+              <Link
+                key={href}
+                href={href}
+                className="underline-offset-4 text-ui-acid text-color-ink hover:text-color-mag"
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+        </div>
       </div>
-    </div>
+    </main>
   );
 }

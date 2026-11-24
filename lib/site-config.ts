@@ -1,25 +1,29 @@
+import { resume } from "@/content/resume";
+
+const phoneNumber = resume.identity.phone.replace(/[^+\d]/g, "");
+
 export const siteConfig = {
-  name: "Joseph Gitau Chege",
+  name: resume.identity.name,
   shortName: "Joseph Gitau",
-  brand: "Mfalme\u00b70",
-  role: "Technology Engineer \u00b7 Systems Architect \u00b7 IT & Cloud",
-  positioning:
-    "Software engineering, systems architecture and reliable operations for growing businesses in Nairobi.",
+  brand: resume.identity.wordmark,
+  role: resume.identity.title,
+  positioning: resume.identity.intro,
   url: "https://gitau.vercel.app",
-  email: "joseph.gitau.c@gmail.com",
-  phone: "+254 755 917 099",
-  phoneRaw: "+254755917099",
-  whatsapp: "254755917099",
-  location: "Nairobi, Kenya",
+  email: resume.identity.email,
+  phone: resume.identity.phone,
+  phoneRaw: phoneNumber,
+  whatsapp: phoneNumber.replace("+", ""),
+  location: resume.identity.location,
   timezone: "EAT (GMT+3)",
-  resume: "/Joseph_Chege.pdf",
+  resume: resume.identity.pdfPath,
   formspreeEndpoint: "https://formspree.io/f/xvgonqog",
   gaMeasurementId: "G-KC8Z48VS2N",
   socials: {
     github: "https://github.com/mfalme0",
-    linkedin: "https://linkedin.com/in/joseph-g-471678208/",
+    linkedin: "https://linkedin.com/in/joseph-g-471678208",
     instagram: "https://instagram.com/mfalme.01/",
     x: "https://x.com/joemfalme001",
+    lab: "https://mfalme.runs-on.dev",
   },
   areas: [
     "Nairobi",
