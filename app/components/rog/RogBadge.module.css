@@ -1,0 +1,41 @@
+.rog-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1875rem 0.625rem;
+  font-family: var(--font-body);
+  font-size: 0.625rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 999px;
+}
+
+.rog-badge--cyan {
+  background: color-mix(in srgb, var(--rog-cyan) 14%, transparent);
+  color: var(--rog-cyan);
+  border: 1px solid var(--rog-cyan);
+}
+
+.rog-badge--red {
+  background: color-mix(in srgb, var(--rog-red) 14%, transparent);
+  color: var(--rog-red);
+  border: 1px solid var(--rog-red);
+}
+
+.rog-badge--lime {
+  background: color-mix(in srgb, var(--rog-lime) 14%, transparent);
+  color: var(--rog-lime);
+  border: 1px solid var(--rog-lime);
+}
+
+.rog-badge--blue {
+  background: color-mix(in srgb, var(--rog-blue) 14%, transparent);
+  color: var(--rog-blue);
+  border: 1px solid var(--rog-blue);
+}
+
+.rog-badge--orange {
+  background: color-mix(in srgb, var(--rog-orange) 14%, transparent);
+  color: var(--rog-orange);
+  border: 1px solid var(--rog-orange);
+}

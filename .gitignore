@@ -20,9 +20,6 @@
 # production
 /build
 
-# local-only archive for assets with incomplete reuse records
-/asset-review/
-
 # misc
 .DS_Store
 *.pem
@@ -33,11 +30,8 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env
-.env.local
-.env.production
-.env.development
+# env files
+.env*
 
 # vercel
 .vercel

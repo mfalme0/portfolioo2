@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="dht11">
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#8B6B4A" stroke="#111111" stroke-width="3"/>
+  <text x="32" y="32" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central" letter-spacing="1">D</text>
+</svg>

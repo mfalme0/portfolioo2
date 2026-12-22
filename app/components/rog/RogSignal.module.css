@@ -1,0 +1,29 @@
+.rog-signal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  font-family: var(--font-heading);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: var(--radius);
+  background: var(--rog-surface-elevated);
+  border: 1px solid var(--rog-border);
+}
+
+.rog-signal--cyan {
+  border-color: var(--rog-cyan);
+  color: var(--rog-cyan);
+}
+
+.rog-signal--red {
+  border-color: var(--rog-red);
+  color: var(--rog-red);
+}
+
+.rog-signal--lime {
+  border-color: var(--rog-lime);
+  color: var(--rog-lime);
+}

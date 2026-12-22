@@ -1,0 +1,43 @@
+.rog-spec-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.35rem;
+  padding: 0.875rem 0;
+  border-bottom: 1px solid var(--rog-border);
+}
+
+@media (min-width: 768px) {
+  .rog-spec-row {
+    grid-template-columns: minmax(10rem, 14rem) 1fr;
+    gap: 1.5rem;
+    align-items: start;
+  }
+}
+
+.rog-spec-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.rog-spec__label {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rog-text-muted);
+}
+
+.rog-spec__value {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--rog-text);
+}
+
+.rog-spec__value .rog-signal {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}

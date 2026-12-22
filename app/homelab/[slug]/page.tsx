@@ -1,140 +1,257 @@
 import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getHomelabItem, homelabItems, getRelatedHomelabItems, HomelabItem, HomelabService } from "@/lib/homelab-data";
-import { siteConfig, whatsappLink } from "@/lib/site-config";
-import { SiteHeader } from "@/components/layout/SiteHeader";
-import { SiteFooter } from "@/components/layout/SiteFooter";
-import { Section } from "@/components/ui/Section";
-import { Card } from "@/components/ui/Card";
-import { Tag } from "@/components/ui/Tag";
+import { SiteHeader } from "../../components/SiteHeader";
+import { SiteFooter } from "../../components/SiteFooter";
+import { SectionReveal } from "../../components/motion/SectionReveal";
+import { ServerPulse } from "../../components/motion/ServerPulse";
+import { SectionRail, type SectionRailItem } from "../../components/console/SectionRail";
+import { SectionScrollThumb } from "../../components/console/SectionScrollThumb";
 
-export async function generateStaticParams() {
-  return homelabItems.map((item) => ({ slug: item.slug }));
+import { ConsoleSection } from "../../components/console/ConsoleSection";
+import { StatBlock } from "../../components/console/StatBlock";
+import { SpecRow } from "../../components/console/SpecRow";
+import { serviceIcon } from "../data";
+import { getHomelabServer, homelabServers } from "../data";
+
+type Props = { params: Promise<{ slug: string }> };
+
+const sections = [
+  { id: "intro", label: "Node" },
+  { id: "specs", label: "Specs" },
+  { id: "runs", label: "Workloads" },
+  { id: "exposed", label: "Network" },
+  { id: "notes", label: "Notes" },
+] as const satisfies readonly SectionRailItem[];
+
+export function generateStaticParams() {
+  return homelabServers.map((s) => ({ slug: s.slug }));
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  const item = homelabItems.find((i) => i.slug === slug);
-  if (!item) return { title: "Homelab" };
+  const server = getHomelabServer(slug);
+  if (!server) return { title: "Server not found | Joseph Gitau Chege" };
   return {
-    title: `${item.name} — Homelab`,
-    description: item.description,
+    title: `${server.name} | Homelab | Joseph Gitau Chege`,
+    description: `${server.name} — ${server.role}. ${server.summary}`,
   };
 }
 
-function SpecIcon({ icon, label, value, tag }: { icon: string; label: string; value: string; tag?: string }) {
-  const icons: Record<string, React.ReactNode> = {
-    cpu: <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4a2 2 0 012-2h4a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V4z"/><rect x="14" y="14" width="4" height="4" rx="1"/><rect x="6" y="14" width="4" height="4" rx="1"/></svg>,
-    ram: <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="2" y="6" width="20" height="12" rx="2"/><rect x="6" y="8" width="12" height="8" rx="1"/></svg>,
-    storage: <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>,
-    os: <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>,
-    docker: <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>,
-    model: <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>,
-  };
-  const Icon = icons[icon] || icons.model;
-  return (
-    <div className="flex items-center gap-2 text-body-acid text-color-ink">
-      <span className="text-color-mag">{Icon}</span>
-      <span className="text-ui-acid text-color-ink font-semibold">{label}</span>
-      <span>{value}</span>
-      {tag && <span className="text-xs text-color-mag">[{tag}]</span>}
-    </div>
-  );
-}
-
-function ServiceRow({ service }: { service: HomelabService }) {
-  return (
-    <div className="flex items-center justify-between py-2 border-b border-color-panel-line">
-      <div className="flex items-center gap-3">
-        {service.icon && <img src={service.icon} alt="" className="w-6 h-6" />}
-        <div>
-          <div className="text-ui-acid text-color-ink font-semibold">{service.name}</div>
-          {service.description && <div className="text-body-acid text-color-ink text-sm">{service.description}</div>}
-        </div>
-      </div>
-      <div className="text-right text-body-acid text-color-ink">
-        {service.port && <div>Port: {service.port}</div>}
-        <div className="text-xs capitalize">{service.status}</div>
-      </div>
-    </div>
-  );
-}
-
-export default async function HomelabNodePage({ params }: { params: Promise<{ slug: string }> }) {
+export default async function HomelabServerPage({ params }: Props) {
   const { slug } = await params;
-  const item = homelabItems.find((i) => i.slug === slug);
-  if (!item) notFound();
+  const server = getHomelabServer(slug);
+  if (!server) notFound();
 
-  const related = getRelatedHomelabItems(item);
+  const other = homelabServers.find((s) => s.slug !== server.slug);
 
   return (
-    <>
+    <div className="console-shell">
       <SiteHeader />
-      <main id="main-content" tabIndex={-1}>
-        <Section>
-          <article className="max-w-3xl mx-auto">
-            <Tag>{item.category} · {item.status}</Tag>
-            <h1 className="text-page-title text-color-ink mb-2">{item.name}</h1>
-            <p className="text-ui-acid text-color-ink mb-6">{item.subtitle}</p>
-            <p className="text-body-acid text-color-ink mb-8">{item.description}</p>
+      <SectionRail sections={sections} label="Homelab sections" />
+      <SectionScrollThumb />
 
-            <div className="grid gap-4 md:grid-cols-2 mb-8">
-              {item.specs.map((spec) => (
-                <Card key={spec.label} className="p-4">
-                  <SpecIcon icon={spec.icon} label={spec.label} value={spec.value} tag={spec.tag} />
-                </Card>
+      <main id="main-content" className="console-main" tabIndex={-1}>
+        <SectionReveal>
+          <ConsoleSection
+            id="intro"
+            label="Node"
+            level={1}
+            kicker={
+              <>
+                <Link href="/homelab" className="crumb-link">
+                  Homelab
+                </Link>{" "}
+                / {server.subtitle}
+              </>
+            }
+            title={server.name}
+          >
+            <div className="case-file" data-case={server.slug}>
+              <p>{server.summary}</p>
+              <div
+                className="stat-grid"
+                style={{
+                  display: "grid",
+                  gap: "1rem",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+                  marginTop: "1rem",
+                }}
+              >
+                <StatBlock value={server.ram} label="RAM" note="memory" />
+                <StatBlock
+                  value={server.storage}
+                  label="storage"
+                  note="disk capacity"
+                  tone="signal"
+                />
+              </div>
+              <div className="hero-actions" style={{ marginTop: "1rem" }}>
+                <Link className="btn btn-secondary" href="/homelab">
+                  Back to homelab
+                </Link>
+                {other ? (
+                  <Link className="btn btn-secondary" href={`/homelab/${other.slug}`}>
+                    View {other.name}
+                  </Link>
+                ) : null}
+                <a
+                  className="btn btn-secondary"
+                  href="https://github.com/mfalme0/homelab"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Full repo
+                </a>
+              </div>
+            </div>
+          </ConsoleSection>
+        </SectionReveal>
+
+        <SectionReveal delayMs={80}>
+          <ConsoleSection
+            id="specs"
+            label="Specs"
+            kicker="Specs"
+            title="Hardware & role"
+          >
+            <div className="grid-2">
+              <figure className="card photo-card case-file" data-case="node-photo">
+                <Image
+                  src={server.image.src}
+                  alt={server.image.alt}
+                  width={server.image.width}
+                  height={server.image.height}
+                  sizes="(max-width: 700px) 100vw, 50vw"
+                  style={{ height: "auto" }}
+                />
+                <figcaption>
+                  {server.name} — {server.subtitle.toLowerCase()}
+                </figcaption>
+              </figure>
+              <div className="card content-card case-file" data-case="node-specs">
+                <div className="status-rail" aria-hidden="true" />
+                <ul className="list-plain spec-list">
+                  <li>
+                    <span className="spec-label">OS</span>
+                    <span>{server.os}</span>
+                  </li>
+                  <li>
+                    <span className="spec-label">CPU</span>
+                    <span>{server.cpu}</span>
+                  </li>
+                  <li>
+                    <span className="spec-label">RAM</span>
+                    <span>{server.ram}</span>
+                  </li>
+                  <li>
+                    <span className="spec-label">Storage</span>
+                    <span>{server.storage}</span>
+                  </li>
+                  <li>
+                    <span className="spec-label">Role</span>
+                    <span>{server.role}</span>
+                  </li>
+                </ul>
+                <ServerPulse
+                  services={server.pulseServices}
+                  title={`${server.name.toUpperCase()} · SERVICE SNAPSHOT`}
+                />
+              </div>
+            </div>
+          </ConsoleSection>
+        </SectionReveal>
+
+        <SectionReveal delayMs={120}>
+          <ConsoleSection
+            id="runs"
+            label="Workloads"
+            kicker="Workloads"
+            title="What it runs"
+          >
+            <div className="grid-2">
+              {server.groups.map((group) => (
+                <article className="card content-card" key={group.title}>
+                  <h3>{group.title}</h3>
+                  <p style={{ marginTop: "0.55rem", color: "var(--text-muted)" }}>
+                    {group.description}
+                  </p>
+                  <div className="service-icon-strip">
+                    {group.services.map((service) => (
+                      <span className="service-icon" key={service} title={service}>
+                        <Image
+                          src={serviceIcon(service)}
+                          alt=""
+                          width={22}
+                          height={22}
+                          unoptimized
+                        />
+                        {service}
+                      </span>
+                    ))}
+                  </div>
+                </article>
               ))}
             </div>
+          </ConsoleSection>
+        </SectionReveal>
 
-            <div className="prose prose-acid max-w-none mb-8">
-              <h2 className="text-ui-acid text-color-ink font-semibold mb-4">Story</h2>
-              <p className="text-body-acid text-color-ink">{item.story}</p>
+        <SectionReveal delayMs={160}>
+          <ConsoleSection
+            id="exposed"
+            label="Network"
+            kicker="Network"
+            title="Exposed services (snapshot)"
+          >
+            <div className="card content-card case-file" data-case="ports">
+              <ul className="list-plain">
+                {server.exposed.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <p className="note" style={{ marginTop: "1rem" }}>
+                Port allocations are a snapshot from the homelab README — verify
+                against <code>docker ps</code> for live state.{" "}
+                <a
+                  href="https://github.com/mfalme0/homelab"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  See full inventory
+                </a>
+                .
+              </p>
             </div>
+          </ConsoleSection>
+        </SectionReveal>
 
-            <div className="mb-8">
-              <h2 className="text-ui-acid text-color-ink font-semibold mb-4">Services ({item.services.length})</h2>
-              <div className="card-acid p-4">
-                {item.services.map((service) => <ServiceRow key={service.name} service={service} />)}
-              </div>
-            </div>
-
-            {item.ups && (
-              <div className="mb-8">
-                <h2 className="text-ui-acid text-color-ink font-semibold mb-4">UPS</h2>
-                <Card className="p-4">
-                  <p className="text-body-acid text-color-ink">{item.ups.summary}</p>
-                  <a href={item.ups.gearUrl} className="btn-acid btn-outline-acid mt-4 inline-block">View UPS Details</a>
-                </Card>
-              </div>
-            )}
-
-            {item.purchaseYear && (
-              <div className="mb-8">
-                <h2 className="text-ui-acid text-color-ink font-semibold mb-4">Purchase Info</h2>
-                <div className="grid gap-2 text-body-acid text-color-ink">
-                  <div>Year: {item.purchaseYear}</div>
-                  {item.price && <div>Price: {item.price}</div>}
-                </div>
-              </div>
-            )}
-
-            {related.length > 0 && (
-              <div className="mb-8">
-                <h2 className="text-ui-acid text-color-ink font-semibold mb-4">Related Nodes</h2>
-                <div className="grid gap-4 md:grid-cols-2">
-                  {related.map((r) => (
-                    <Card key={r.slug} className="p-4" href={`/homelab/${r.slug}`}>
-                      <h3 className="text-ui-acid text-color-ink font-semibold">{r.name}</h3>
-                      <p className="text-body-acid text-color-ink text-sm">{r.subtitle}</p>
-                    </Card>
-                  ))}
-                </div>
-              </div>
-            )}
-          </article>
-        </Section>
+        <SectionReveal delayMs={200}>
+          <ConsoleSection
+            id="notes"
+            label="Notes"
+            kicker="Runbook notes"
+            title="Operating this node."
+          >
+            <dl className="card content-card">
+              <SpecRow
+                label="Snapshot, not telemetry"
+                value="Ports and service lists come from the repo README; verify with docker ps."
+              />
+              <SpecRow
+                label="Redundancy has a job"
+                value="The secondary node exists so failures stay boring."
+              />
+              <SpecRow
+                label="Keep the mesh private"
+                value="Tailscale is the front door; exposed services are deliberate exceptions."
+              />
+            </dl>
+          </ConsoleSection>
+        </SectionReveal>
       </main>
+
       <SiteFooter />
-    </>
+    </div>
   );
 }
