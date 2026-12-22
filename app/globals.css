@@ -22,7 +22,7 @@ body {
   overflow-x: hidden;
   background: var(--color-bg);
   color: var(--color-text);
-  font-family: var(--font-rog-ui, system-ui), system-ui, sans-serif;
+  font-family: var(--font-body);
 }
 
 img,
@@ -159,9 +159,9 @@ button:disabled {
   --shadow-card: 0 0 0 1px var(--color-border), 0 4px 24px rgba(0, 0, 0, 0.4);
 
   /* Typography */
-  --font-body: var(--font-rog-ui, system-ui), system-ui, sans-serif;
-  --font-heading: var(--font-rog-display, var(--font-rog-ui, "Arial Narrow")), system-ui, sans-serif;
-  --font-mono: var(--font-rog-mono, ui-monospace), ui-monospace, monospace;
+  --font-body: "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Roboto Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --font-weight-body: 400;
   --font-weight-heading: 700;
 

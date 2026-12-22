@@ -1,23 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Roboto_Condensed, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "./components/theme/ThemeProvider";
 import { PageLoader } from "./components/loaders/PageLoader";
 import { RouteTransition } from "./components/motion/RouteTransition";
-
-const robotoCondensed = Roboto_Condensed({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-rog-ui",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-rog-mono",
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   title: "Joseph Gitau Chege | Technology Operations Leader",
@@ -59,17 +44,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${robotoCondensed.variable} ${jetbrainsMono.variable}`}
-      suppressHydrationWarning
-    >
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body
-        className={`${robotoCondensed.variable} ${jetbrainsMono.variable} antialiased`}
-      >
+      <body className="antialiased">
         <ThemeProvider>
           <PageLoader />
           <RouteTransition />
